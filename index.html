@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haramain Recitation — 20 years of analysis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--bg:#faf9f5;--surface:#ffffff;--surface2:#f1efe8;--text:#2c2c2a;--muted:#5f5e5a;--faint:#8a8980;--border:rgba(0,0,0,.12);--accent:#534ab7}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1e1c;--surface:#2a2926;--surface2:#33312d;--text:#e8e6df;--muted:#a9a89f;--faint:#7d7c74;--border:rgba(255,255,255,.12);--accent:#afa9ec}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:30px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:16px;margin:0 0 28px;max-width:62ch}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 28px}
+.metric{background:var(--surface2);border-radius:10px;padding:14px 16px}
+.metric .l{font-size:13px;color:var(--muted)}.metric .v{font-size:24px;font-weight:600;margin-top:2px}
+.tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.tabbtn{font-size:14px;padding:8px 16px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
+.tabbtn.active{background:var(--surface);color:var(--text);border-color:var(--accent)}
+.tabbtn:hover{color:var(--text)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin:0 0 18px}
+h2{font-size:19px;font-weight:600;margin:0 0 4px}
+.lgnd{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0 12px;font-size:13px;color:var(--muted)}
+.lgnd span{display:flex;align-items:center;gap:6px}.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.hbar{height:9px;border-radius:2px;display:inline-block}
+.note{font-size:13px;color:var(--faint);line-height:1.6;margin:12px 0 0}
+.ctrl{display:flex;align-items:center;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+.ctrl label{font-size:14px;color:var(--muted)}
+select{font-family:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:200px}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--faint);line-height:1.7}
+footer a{color:var(--accent);text-decoration:none}
+.cw{position:relative;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Haramain recitation analysis</h1>
+  <p class="sub">Twenty years of Qur'an recitation in the audible daily prayers at Masjid al-Ḥarām (Makkah) and Masjid an-Nabawī (Madinah), 2006–2026. Taraweeh and silent prayers excluded.</p>
+
+  <div class="metrics">
+    <div class="metric"><div class="l">Prayer events</div><div class="v">48,751</div></div>
+    <div class="metric"><div class="l">Span</div><div class="v">2006–2026</div></div>
+    <div class="metric"><div class="l">Imams</div><div class="v">28</div></div>
+    <div class="metric"><div class="l">Free-choice daily</div><div class="v">35,870</div></div>
+  </div>
+
+  <div class="tabbar" id="tabbar">
+    <button class="tabbtn active" data-t="overview">Overview</button>
+    <button class="tabbtn" data-t="imams">Imams</button>
+    <button class="tabbtn" data-t="surahs">Surahs</button>
+    <button class="tabbtn" data-t="makki">Makki / Madani</button>
+    <button class="tabbtn" data-t="themes">Themes</button>
+    <button class="tabbtn" data-t="special">Special prayers</button>
+  </div>
+
+  <div class="panel active" id="p-overview">
+    <div class="card"><h2>Coverage by year</h2>
+      <p class="note" style="margin:0 0 14px">Audible daily prayers (Fajr, Maghrib, ʿIshāʾ) across both mosques — steady at ~2,280 events/year, so year-to-year comparisons are fair. 2026 is partial.</p>
+      <div class="cw" style="height:260px"><canvas id="cOverview" role="img" aria-label="Events recorded per year"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-imams">
+    <div class="card"><h2>Appearances by imam &amp; mosque</h2>
+      <div class="lgnd"><span><span class="sw" style="background:#1D9E75"></span>Makkah</span><span><span class="sw" style="background:#7F77DD"></span>Madinah</span></div>
+      <div class="cw" style="height:720px"><canvas id="cImamBar" role="img" aria-label="Total appearances per imam split by mosque"></canvas></div>
+      <div class="ctrl"><label>Appearances over time</label><select id="imamSel"></select></div>
+      <div class="cw" style="height:260px"><canvas id="cImamLine" role="img" aria-label="Selected imam appearances per year"></canvas></div>
+      <p class="note">A generational shift: the 2007–2016 core (Hudaify, Budair, Aal Talib) gives way to Baleela, Dosary and Buʿayjaan in the recent decade.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="p-surahs">
+    <div class="card"><h2>Most-recited surahs</h2>
+      <div class="lgnd"><span><span class="sw" style="background:#378ADD"></span>Makki</span><span><span class="sw" style="background:#D85A30"></span>Madani</span></div>
+      <div class="cw" style="height:440px"><canvas id="cSurahAll" role="img" aria-label="15 most-recited surahs colored by revelation place"></canvas></div>
+      <div class="ctrl"><label>An imam's signature surahs</label><select id="surahImamSel"></select></div>
+      <div class="cw" style="height:320px"><canvas id="cSurahImam" role="img" aria-label="Selected imam most-recited surahs"></canvas></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-makki">
+    <div class="card"><h2>Makki vs Madani</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center">
+        <div class="cw" style="height:230px"><canvas id="cMakkiDonut" role="img" aria-label="Recited surahs by Makki versus Madani"></canvas></div>
+        <div id="makkiStats" style="font-size:14px"></div>
+      </div>
+      <div class="lgnd" style="margin-top:18px"><span><span class="sw" style="background:#378ADD"></span>Makki</span><span><span class="sw" style="background:#D85A30"></span>Madani</span></div>
+      <div class="cw" style="height:220px"><canvas id="cMakkiPrayer" role="img" aria-label="Makki versus Madani share by prayer"></canvas></div>
+      <p class="note">Recitation almost mirrors the Qur'an's composition (≈74% Makki). Madani surahs are slightly over-recited — the long Madani surahs are favoured for the lengthy Fajr standing, while Maghrib leans most Makki (short surahs).</p>
+    </div>
+  </div>
+
+  <div class="panel" id="p-themes">
+    <div class="card"><h2>Most-recited themes</h2>
+      <div class="ctrl" style="margin-top:0"><button class="tabbtn active" id="mWt" style="font-size:13px">Length-weighted</button><button class="tabbtn" id="mPr" style="font-size:13px">Dominant theme</button></div>
+      <div class="cw" style="height:470px"><canvas id="cThemeBar" role="img" aria-label="Most-recited Quranic themes"></canvas></div>
+      <p class="note">Eschatology dominates: Resurrection &amp; Judgment is the single most-recited theme. Faith/Taqwā is the great <em>secondary</em> motif — pervasive across passages but rarely the main subject.</p>
+    </div>
+    <div class="card"><h2>Theme mix per year</h2>
+      <div id="stackLgnd" class="lgnd"></div>
+      <div class="cw" style="height:320px"><canvas id="cThemeStack" role="img" aria-label="Theme share per year, stable across two decades"></canvas></div>
+      <p class="note">Each bar is one year's mix of dominant themes. The bands barely move in 20 years — the thematic profile of Haramain recitation is strikingly stable, not driven by current events.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="p-special">
+    <div class="card"><h2>Special prayers</h2>
+      <p class="note" style="margin:0 0 16px">Rarer prayers where the choice of recitation is most expressive — and a check on the data: these match established sunnah practice exactly.</p>
+      <div id="specialWrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Data: daily recitation logs from <a href="http://www.haramain.info/">haramain.info</a> (2006–2026). Surah metadata from <a href="https://alquran.cloud/">alquran.cloud</a>. Theme tagging from the <a href="https://qul.tarteel.ai/">Quranic Universal Library</a> (Ayah Theme + Topics), classified into 18 headline themes. Scope: audible (jahrī) prayers only — Fajr, Maghrib, ʿIshāʾ, plus Jumuʿah/Eid/eclipse; Taraweeh and sunnah-fixed recitations excluded from free-choice analysis. Theme classification is an automated, validated first pass.</p>
+  </footer>
+</div>
+
+<script>
+const DATA={"meta": {"events": 48751, "inScope": 43932, "freeDaily": 35870, "nImams": 28, "years": ["2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"], "byCategory": {"other": 4490, "friday": 2052, "daily": 41876, "eid": 94, "eclipse": 48, "taraweeh": 191}, "perYear": {"2007": 1867, "2008": 2179, "2009": 2231, "2010": 2251, "2011": 2170, "2012": 2237, "2013": 2205, "2014": 2243, "2015": 2278, "2016": 2285, "2017": 2286, "2018": 2297, "2019": 2292, "2020": 2293, "2021": 2290, "2022": 2288, "2023": 2283, "2024": 2266, "2025": 2236, "2026": 1058}}, "imams": [{"name": "Hudaify", "total": 5587, "makkah": 24, "madinah": 5334, "byYear": [260, 501, 505, 519, 361, 153, 500, 306, 337, 288, 316, 295, 284, 171, 176, 147, 177, 114, 98, 66]}, {"name": "Qasim", "total": 3051, "makkah": 8, "madinah": 2880, "byYear": [40, 118, 119, 147, 269, 452, 126, 107, 95, 127, 144, 140, 191, 167, 154, 179, 154, 163, 130, 27]}, {"name": "Mahir Al Mu'ayqali", "total": 3012, "makkah": 2920, "madinah": 13, "byYear": [168, 151, 129, 150, 126, 136, 170, 88, 121, 93, 123, 133, 212, 185, 189, 193, 227, 186, 144, 88]}, {"name": "Juhany", "total": 2979, "makkah": 2919, "madinah": 8, "byYear": [175, 144, 188, 170, 190, 190, 183, 137, 124, 145, 137, 189, 112, 144, 148, 106, 179, 152, 109, 57]}, {"name": "Budair", "total": 2822, "makkah": 4, "madinah": 2657, "byYear": [140, 93, 314, 309, 285, 347, 143, 123, 74, 122, 87, 107, 93, 70, 79, 101, 109, 80, 82, 38]}, {"name": "Ghazzawi", "total": 2756, "makkah": 2673, "madinah": 7, "byYear": [1, 193, 157, 201, 173, 151, 145, 148, 145, 136, 138, 170, 183, 123, 135, 171, 175, 139, 31, 41]}, {"name": "Baleela", "total": 2700, "makkah": 2636, "madinah": 10, "byYear": [0, 0, 0, 0, 0, 0, 70, 272, 265, 263, 173, 162, 242, 188, 168, 195, 216, 227, 178, 81]}, {"name": "Thubaity", "total": 2534, "makkah": 18, "madinah": 2368, "byYear": [139, 215, 0, 0, 0, 73, 190, 171, 160, 147, 181, 209, 110, 161, 139, 117, 152, 156, 118, 66]}, {"name": "Sudais", "total": 2346, "makkah": 2168, "madinah": 13, "byYear": [272, 88, 135, 122, 151, 149, 94, 106, 95, 95, 131, 131, 133, 98, 91, 49, 105, 94, 83, 41]}, {"name": "Aal Talib", "total": 2184, "makkah": 2046, "madinah": 5, "byYear": [246, 183, 183, 201, 215, 198, 162, 126, 138, 163, 173, 121, 0, 0, 0, 0, 0, 1, 0, 0]}, {"name": "Bu'ayjaan", "total": 2052, "makkah": 7, "madinah": 1964, "byYear": [0, 0, 0, 0, 0, 0, 19, 187, 221, 222, 188, 140, 152, 131, 110, 164, 181, 152, 121, 64]}, {"name": "Ale Sheikh", "total": 1982, "makkah": 5, "madinah": 1805, "byYear": [174, 139, 163, 141, 162, 94, 80, 42, 48, 87, 112, 89, 90, 86, 100, 86, 70, 67, 94, 38]}, {"name": "Hameed", "total": 1793, "makkah": 15, "madinah": 1737, "byYear": [0, 0, 0, 0, 0, 0, 47, 190, 207, 149, 113, 166, 156, 135, 166, 152, 163, 133, 16, 0]}, {"name": "Khalid Al Ghamdi", "total": 1566, "makkah": 1527, "madinah": 8, "byYear": [4, 212, 177, 182, 141, 162, 130, 101, 124, 120, 129, 84, 0, 0, 0, 0, 0, 0, 0, 0]}, {"name": "Dosary", "total": 1519, "makkah": 1491, "madinah": 6, "byYear": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 86, 261, 269, 320, 156, 189, 170, 67]}, {"name": "Humaid", "total": 1430, "makkah": 1264, "madinah": 2, "byYear": [42, 46, 73, 63, 60, 74, 91, 77, 73, 74, 70, 69, 86, 91, 89, 85, 74, 75, 67, 31]}, {"name": "Shuraim", "total": 1078, "makkah": 916, "madinah": 2, "byYear": [165, 85, 77, 34, 23, 46, 45, 51, 41, 49, 65, 87, 87, 48, 52, 22, 0, 0, 0, 0]}, {"name": "Muhanna", "total": 698, "makkah": 2, "madinah": 677, "byYear": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 109, 128, 127, 90, 95, 84, 40]}], "surahs": {"overall": [{"name": "Al-Baqara", "type": "Madani", "count": 1817}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 1282}, {"name": "Al-Ahzaab", "type": "Madani", "count": 1058}, {"name": "Al-Infitaar", "type": "Makki", "count": 1021}, {"name": "Al-Israa", "type": "Makki", "count": 993}, {"name": "Az-Zalzala", "type": "Madani", "count": 980}, {"name": "At-Tin", "type": "Makki", "count": 853}, {"name": "Ad-Dhuhaa", "type": "Makki", "count": 774}, {"name": "An-Nisaa", "type": "Madani", "count": 739}, {"name": "Al-A'raaf", "type": "Makki", "count": 676}, {"name": "Ibrahim", "type": "Makki", "count": 649}, {"name": "Al-Qaari'a", "type": "Makki", "count": 638}, {"name": "Al-An'aam", "type": "Makki", "count": 638}, {"name": "Al-Furqaan", "type": "Makki", "count": 637}, {"name": "Yunus", "type": "Makki", "count": 629}], "byImam": {"Hudaify": [{"name": "At-Taariq", "type": "Makki", "count": 194}, {"name": "Al-Baqara", "type": "Madani", "count": 190}, {"name": "At-Takaathur", "type": "Makki", "count": 187}, {"name": "Az-Zalzala", "type": "Madani", "count": 178}, {"name": "Al-Balad", "type": "Makki", "count": 162}, {"name": "Al-Infitaar", "type": "Makki", "count": 161}, {"name": "Yaseen", "type": "Makki", "count": 157}, {"name": "Al-Ahzaab", "type": "Madani", "count": 139}], "Qasim": [{"name": "At-Tin", "type": "Makki", "count": 141}, {"name": "Az-Zalzala", "type": "Madani", "count": 120}, {"name": "Ad-Dhuhaa", "type": "Makki", "count": 118}, {"name": "Quraish", "type": "Makki", "count": 117}, {"name": "Al-Humaza", "type": "Makki", "count": 108}, {"name": "Al-Masad", "type": "Makki", "count": 107}, {"name": "Al-Fil", "type": "Makki", "count": 103}, {"name": "Ash-Sharh", "type": "Makki", "count": 100}], "Mahir Al Mu'ayqali": [{"name": "Aal-i-Imraan", "type": "Madani", "count": 105}, {"name": "Al-Infitaar", "type": "Makki", "count": 94}, {"name": "Al-Baqara", "type": "Madani", "count": 91}, {"name": "Ash-Shams", "type": "Makki", "count": 84}, {"name": "Al-Ahzaab", "type": "Madani", "count": 80}, {"name": "Al-Fajr", "type": "Makki", "count": 78}, {"name": "Al-Lail", "type": "Makki", "count": 78}, {"name": "Al-Furqaan", "type": "Makki", "count": 72}], "Juhany": [{"name": "Aal-i-Imraan", "type": "Madani", "count": 141}, {"name": "Al-Baqara", "type": "Madani", "count": 136}, {"name": "Al-Infitaar", "type": "Makki", "count": 97}, {"name": "Al-An'aam", "type": "Makki", "count": 73}, {"name": "Al-Muzzammil", "type": "Makki", "count": 69}, {"name": "Al-Maaida", "type": "Madani", "count": 66}, {"name": "An-Nahl", "type": "Makki", "count": 59}, {"name": "An-Nisaa", "type": "Madani", "count": 58}], "Budair": [{"name": "Al-Israa", "type": "Makki", "count": 110}, {"name": "An-Nisaa", "type": "Madani", "count": 107}, {"name": "Al-Insaan", "type": "Madani", "count": 83}, {"name": "An-Naazi'aat", "type": "Makki", "count": 75}, {"name": "Ash-Shura", "type": "Makki", "count": 72}, {"name": "Az-Zalzala", "type": "Madani", "count": 69}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 67}, {"name": "Al-Qaari'a", "type": "Makki", "count": 67}], "Ghazzawi": [{"name": "Al-A'raaf", "type": "Makki", "count": 90}, {"name": "Al-Israa", "type": "Makki", "count": 86}, {"name": "Yunus", "type": "Makki", "count": 83}, {"name": "Az-Zalzala", "type": "Madani", "count": 82}, {"name": "Al-Baqara", "type": "Madani", "count": 75}, {"name": "Al-Qaari'a", "type": "Makki", "count": 66}, {"name": "Faatir", "type": "Makki", "count": 64}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 60}], "Baleela": [{"name": "An-Nisaa", "type": "Madani", "count": 101}, {"name": "Al-Baqara", "type": "Madani", "count": 90}, {"name": "Yunus", "type": "Makki", "count": 78}, {"name": "Al-An'aam", "type": "Makki", "count": 78}, {"name": "Al-A'raaf", "type": "Makki", "count": 73}, {"name": "Hud", "type": "Makki", "count": 70}, {"name": "An-Naml", "type": "Makki", "count": 68}, {"name": "Al-Muminoon", "type": "Makki", "count": 68}], "Thubaity": [{"name": "Aal-i-Imraan", "type": "Madani", "count": 121}, {"name": "Al-Baqara", "type": "Madani", "count": 121}, {"name": "Al-Israa", "type": "Makki", "count": 67}, {"name": "Al-Hujuraat", "type": "Madani", "count": 61}, {"name": "Al-Kahf", "type": "Makki", "count": 61}, {"name": "At-Tin", "type": "Makki", "count": 59}, {"name": "Faatir", "type": "Makki", "count": 58}, {"name": "Az-Zumar", "type": "Makki", "count": 53}], "Sudais": [{"name": "Al-Baqara", "type": "Madani", "count": 135}, {"name": "Al-Ahzaab", "type": "Madani", "count": 82}, {"name": "Al-Israa", "type": "Makki", "count": 81}, {"name": "Ibrahim", "type": "Makki", "count": 70}, {"name": "Al-Balad", "type": "Makki", "count": 69}, {"name": "At-Tin", "type": "Makki", "count": 65}, {"name": "Ad-Dhuhaa", "type": "Makki", "count": 58}, {"name": "Taa-Haa", "type": "Makki", "count": 55}], "Aal Talib": [{"name": "Al-Baqara", "type": "Madani", "count": 112}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 78}, {"name": "Al-Ahzaab", "type": "Madani", "count": 76}, {"name": "Ibrahim", "type": "Makki", "count": 55}, {"name": "At-Tin", "type": "Makki", "count": 53}, {"name": "Yaseen", "type": "Makki", "count": 48}, {"name": "Al-Muminoon", "type": "Makki", "count": 47}, {"name": "Al-An'aam", "type": "Makki", "count": 47}], "Bu'ayjaan": [{"name": "Al-Baqara", "type": "Madani", "count": 135}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 86}, {"name": "Al-Ikhlaas", "type": "Makki", "count": 82}, {"name": "Al-Israa", "type": "Makki", "count": 80}, {"name": "Al-Kaafiroon", "type": "Makki", "count": 77}, {"name": "Al-Infitaar", "type": "Makki", "count": 75}, {"name": "Al-Ahzaab", "type": "Madani", "count": 61}, {"name": "Az-Zalzala", "type": "Madani", "count": 60}], "Ale Sheikh": [{"name": "Al-Kawthar", "type": "Makki", "count": 133}, {"name": "Al-Baqara", "type": "Madani", "count": 125}, {"name": "Al-Infitaar", "type": "Makki", "count": 118}, {"name": "Al-Ikhlaas", "type": "Makki", "count": 109}, {"name": "Al-Asr", "type": "Makki", "count": 87}, {"name": "As-Saaffaat", "type": "Makki", "count": 86}, {"name": "Al-Mutaffifin", "type": "Makki", "count": 86}, {"name": "Al-Maa'un", "type": "Makki", "count": 85}], "Hameed": [{"name": "Al-Qiyaama", "type": "Makki", "count": 104}, {"name": "Ad-Dhuhaa", "type": "Makki", "count": 88}, {"name": "Al-Balad", "type": "Makki", "count": 85}, {"name": "Ash-Sharh", "type": "Makki", "count": 73}, {"name": "Al-Baqara", "type": "Madani", "count": 72}, {"name": "Al-Burooj", "type": "Makki", "count": 68}, {"name": "Al-Maa'un", "type": "Makki", "count": 62}, {"name": "Nooh", "type": "Makki", "count": 58}], "Khalid Al Ghamdi": [{"name": "Al-Baqara", "type": "Madani", "count": 68}, {"name": "An-Nisaa", "type": "Madani", "count": 60}, {"name": "Al-A'raaf", "type": "Makki", "count": 48}, {"name": "At-Tawba", "type": "Madani", "count": 45}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 43}, {"name": "Al-Ahzaab", "type": "Madani", "count": 42}, {"name": "An-Nahl", "type": "Makki", "count": 41}, {"name": "Ad-Dhuhaa", "type": "Makki", "count": 40}], "Dosary": [{"name": "Al-Baqara", "type": "Madani", "count": 112}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 82}, {"name": "Al-Furqaan", "type": "Makki", "count": 40}, {"name": "Al-Kahf", "type": "Makki", "count": 40}, {"name": "Al-Hashr", "type": "Madani", "count": 39}, {"name": "Al-An'aam", "type": "Makki", "count": 36}, {"name": "Al-Waaqia", "type": "Makki", "count": 36}, {"name": "Ibrahim", "type": "Makki", "count": 35}], "Humaid": [{"name": "Aal-i-Imraan", "type": "Madani", "count": 74}, {"name": "Al-Israa", "type": "Makki", "count": 70}, {"name": "Al-Baqara", "type": "Madani", "count": 69}, {"name": "Al-Burooj", "type": "Makki", "count": 41}, {"name": "Al-Qasas", "type": "Makki", "count": 39}, {"name": "Al-Infitaar", "type": "Makki", "count": 37}, {"name": "Al-Hujuraat", "type": "Madani", "count": 31}, {"name": "Al-Ahzaab", "type": "Madani", "count": 30}], "Shuraim": [{"name": "Al-Baqara", "type": "Madani", "count": 86}, {"name": "Aal-i-Imraan", "type": "Madani", "count": 65}, {"name": "Al-Maaida", "type": "Madani", "count": 46}, {"name": "Al-Ahzaab", "type": "Madani", "count": 45}, {"name": "Ibrahim", "type": "Makki", "count": 33}, {"name": "An-Nisaa", "type": "Madani", "count": 31}, {"name": "Al-Anfaal", "type": "Madani", "count": 29}, {"name": "As-Saff", "type": "Madani", "count": 28}], "Muhanna": [{"name": "Al-Infitaar", "type": "Makki", "count": 29}, {"name": "Az-Zalzala", "type": "Madani", "count": 21}, {"name": "Al-Aadiyaat", "type": "Makki", "count": 21}, {"name": "Al-An'aam", "type": "Makki", "count": 21}, {"name": "Al-Ahzaab", "type": "Madani", "count": 20}, {"name": "Ash-Sharh", "type": "Makki", "count": 20}, {"name": "Al-Balad", "type": "Makki", "count": 20}, {"name": "Ad-Dhuhaa", "type": "Makki", "count": 19}]}}, "makki": {"availCount": {"Makki": 86, "Madani": 28}, "availAyat": {"Makki": 4613, "Madani": 1623}, "recited": {"Makki": 33925, "Madani": 12539}, "byPrayer": {"Fajr": {"Makki": 9421, "Madani": 3966}, "Maghrib": {"Makki": 14383, "Madani": 4634}, "Isha": {"Makki": 10121, "Madani": 3939}}, "byYear": {"2007": {"Madani": 448, "Makki": 1129}, "2008": {"Makki": 1409, "Madani": 493}, "2009": {"Madani": 548, "Makki": 1614}, "2010": {"Makki": 1646, "Madani": 564}, "2011": {"Makki": 1732, "Madani": 617}, "2012": {"Makki": 1492, "Madani": 619}, "2013": {"Madani": 618, "Makki": 1771}, "2014": {"Makki": 1855, "Madani": 689}, "2015": {"Madani": 409, "Makki": 1321}, "2016": {"Makki": 766, "Madani": 275}, "2017": {"Madani": 787, "Makki": 1998}, "2018": {"Makki": 2055, "Madani": 791}, "2019": {"Makki": 2015, "Madani": 739}, "2020": {"Makki": 2030, "Madani": 782}, "2021": {"Madani": 713, "Makki": 2095}, "2022": {"Makki": 2029, "Madani": 733}, "2023": {"Makki": 2088, "Madani": 752}, "2024": {"Makki": 1994, "Madani": 742}, "2025": {"Makki": 1767, "Madani": 714}, "2026": {"Madani": 379, "Makki": 907}}}, "themes": {"names": {"1": "Tawhid & Divine Attributes", "2": "Prophethood & Revelation", "3": "Resurrection & Judgment", "4": "The Unseen", "5": "Prophetic Narratives", "6": "Destruction of Past Nations", "7": "Worship & Ritual", "8": "Faith, Taqwa & Sincerity", "9": "Patience, Trial & Tawakkul", "10": "Repentance, Mercy & Forgiveness", "11": "Moral Character & Ethics", "12": "Wealth, Charity & Justice", "13": "Family, Marriage & Inheritance", "14": "Law & Legal Rulings", "15": "Disbelief, Shirk & Hypocrisy", "16": "Struggle & Warfare", "17": "Signs in Creation & Nature", "18": "Admonition & Gratitude"}, "mostMentioned": [{"id": 3, "name": "Resurrection & Judgment", "ayahWt": 18.2, "primary": 21.1}, {"id": 2, "name": "Prophethood & Revelation", "ayahWt": 12.7, "primary": 16.4}, {"id": 5, "name": "Prophetic Narratives", "ayahWt": 6.4, "primary": 10.4}, {"id": 8, "name": "Faith, Taqwa & Sincerity", "ayahWt": 13.8, "primary": 8.4}, {"id": 4, "name": "The Unseen", "ayahWt": 5.5, "primary": 7.0}, {"id": 15, "name": "Disbelief, Shirk & Hypocrisy", "ayahWt": 10.5, "primary": 5.9}, {"id": 7, "name": "Worship & Ritual", "ayahWt": 4.2, "primary": 5.8}, {"id": 17, "name": "Signs in Creation & Nature", "ayahWt": 5.3, "primary": 5.6}, {"id": 14, "name": "Law & Legal Rulings", "ayahWt": 2.3, "primary": 3.4}, {"id": 11, "name": "Moral Character & Ethics", "ayahWt": 3.4, "primary": 3.0}, {"id": 12, "name": "Wealth, Charity & Justice", "ayahWt": 1.8, "primary": 2.5}, {"id": 18, "name": "Admonition & Gratitude", "ayahWt": 6.4, "primary": 2.4}, {"id": 1, "name": "Tawhid & Divine Attributes", "ayahWt": 3.6, "primary": 2.2}, {"id": 16, "name": "Struggle & Warfare", "ayahWt": 1.2, "primary": 2.0}, {"id": 13, "name": "Family, Marriage & Inheritance", "ayahWt": 2.0, "primary": 1.8}, {"id": 6, "name": "Destruction of Past Nations", "ayahWt": 1.2, "primary": 1.1}, {"id": 9, "name": "Patience, Trial & Tawakkul", "ayahWt": 0.6, "primary": 0.6}, {"id": 10, "name": "Repentance, Mercy & Forgiveness", "ayahWt": 0.8, "primary": 0.4}], "byYear": {"2007": {"1": 45, "2": 195, "3": 310, "4": 105, "5": 121, "6": 12, "7": 56, "8": 96, "9": 8, "10": 1, "11": 45, "12": 24, "13": 22, "14": 31, "15": 60, "16": 18, "17": 45, "18": 27}, "2008": {"1": 44, "2": 242, "3": 330, "4": 90, "5": 153, "6": 9, "7": 90, "8": 144, "9": 4, "10": 6, "11": 48, "12": 49, "13": 21, "14": 55, "15": 65, "16": 22, "17": 82, "18": 36}, "2009": {"1": 46, "2": 276, "3": 374, "4": 131, "5": 158, "6": 11, "7": 84, "8": 157, "9": 4, "10": 4, "11": 65, "12": 31, "13": 41, "14": 69, "15": 87, "16": 42, "17": 91, "18": 30}, "2010": {"1": 37, "2": 284, "3": 378, "4": 135, "5": 183, "6": 20, "7": 85, "8": 135, "9": 9, "10": 5, "11": 48, "12": 45, "13": 36, "14": 62, "15": 90, "16": 38, "17": 115, "18": 34}, "2011": {"1": 27, "2": 298, "3": 406, "4": 134, "5": 188, "6": 23, "7": 106, "8": 165, "9": 13, "10": 5, "11": 51, "12": 40, "13": 30, "14": 62, "15": 105, "16": 36, "17": 111, "18": 46}, "2012": {"1": 21, "2": 299, "3": 313, "4": 116, "5": 185, "6": 32, "7": 120, "8": 137, "9": 9, "10": 7, "11": 50, "12": 35, "13": 31, "14": 73, "15": 100, "16": 48, "17": 98, "18": 39}, "2013": {"1": 29, "2": 311, "3": 432, "4": 143, "5": 193, "6": 24, "7": 95, "8": 158, "9": 12, "10": 14, "11": 64, "12": 45, "13": 40, "14": 67, "15": 110, "16": 40, "17": 80, "18": 39}, "2014": {"1": 38, "2": 324, "3": 397, "4": 145, "5": 195, "6": 25, "7": 107, "8": 174, "9": 13, "10": 7, "11": 72, "12": 41, "13": 29, "14": 70, "15": 134, "16": 42, "17": 103, "18": 56}, "2015": {"1": 31, "2": 199, "3": 273, "4": 96, "5": 137, "6": 23, "7": 66, "8": 110, "9": 9, "10": 6, "11": 38, "12": 36, "13": 25, "14": 38, "15": 81, "16": 23, "17": 56, "18": 40}, "2016": {"1": 22, "2": 128, "3": 147, "4": 56, "5": 78, "6": 12, "7": 40, "8": 57, "9": 6, "10": 2, "11": 33, "12": 19, "13": 14, "14": 22, "15": 60, "16": 29, "17": 34, "18": 13}, "2017": {"1": 52, "2": 338, "3": 416, "4": 147, "5": 211, "6": 17, "7": 124, "8": 186, "9": 16, "10": 12, "11": 73, "12": 56, "13": 37, "14": 71, "15": 128, "16": 39, "17": 116, "18": 58}, "2018": {"1": 61, "2": 346, "3": 464, "4": 131, "5": 215, "6": 21, "7": 132, "8": 187, "9": 10, "10": 8, "11": 54, "12": 48, "13": 34, "14": 78, "15": 150, "16": 40, "17": 113, "18": 46}, "2019": {"1": 35, "2": 330, "3": 448, "4": 170, "5": 202, "6": 26, "7": 109, "8": 177, "9": 14, "10": 9, "11": 57, "12": 63, "13": 46, "14": 82, "15": 124, "16": 39, "17": 123, "18": 55}, "2020": {"1": 41, "2": 337, "3": 471, "4": 144, "5": 220, "6": 18, "7": 142, "8": 154, "9": 18, "10": 13, "11": 52, "12": 54, "13": 41, "14": 78, "15": 133, "16": 30, "17": 129, "18": 50}, "2021": {"1": 34, "2": 334, "3": 491, "4": 147, "5": 209, "6": 18, "7": 119, "8": 173, "9": 19, "10": 11, "11": 55, "12": 59, "13": 47, "14": 65, "15": 129, "16": 35, "17": 131, "18": 50}, "2022": {"1": 41, "2": 325, "3": 449, "4": 152, "5": 250, "6": 23, "7": 123, "8": 179, "9": 11, "10": 8, "11": 61, "12": 52, "13": 40, "14": 61, "15": 119, "16": 41, "17": 139, "18": 50}, "2023": {"1": 41, "2": 372, "3": 445, "4": 149, "5": 213, "6": 20, "7": 139, "8": 161, "9": 10, "10": 10, "11": 62, "12": 48, "13": 31, "14": 63, "15": 136, "16": 40, "17": 132, "18": 59}, "2024": {"1": 64, "2": 362, "3": 420, "4": 133, "5": 224, "6": 22, "7": 123, "8": 174, "9": 13, "10": 11, "11": 55, "12": 63, "13": 32, "14": 76, "15": 124, "16": 33, "17": 130, "18": 46}, "2025": {"1": 43, "2": 354, "3": 350, "4": 129, "5": 237, "6": 17, "7": 122, "8": 177, "9": 12, "10": 12, "11": 54, "12": 53, "13": 38, "14": 65, "15": 113, "16": 44, "17": 116, "18": 43}, "2026": {"1": 25, "2": 156, "3": 200, "4": 53, "5": 106, "6": 3, "7": 69, "8": 101, "9": 8, "10": 8, "11": 29, "12": 35, "13": 13, "14": 31, "15": 62, "16": 21, "17": 56, "18": 22}}}, "special": {"eid": [{"name": "Al-A'laa", "count": 29}, {"name": "Al-Ghaashiya", "count": 28}, {"name": "Al-Ikhlaas", "count": 2}, {"name": "Quraish", "count": 1}, {"name": "Al-Asr", "count": 1}, {"name": "Al-Maa'un", "count": 1}], "eclipse": [{"name": "Yaseen", "count": 3}, {"name": "Al-Mulk", "count": 2}, {"name": "Ad-Dukhaan", "count": 2}, {"name": "Al-Qamar", "count": 2}, {"name": "Al-Haaqqa", "count": 2}, {"name": "Al-Hadid", "count": 1}], "jumuah": [{"name": "Al-A'laa", "count": 111}, {"name": "Al-Ghaashiya", "count": 111}, {"name": "Al-Ikhlaas", "count": 22}, {"name": "Fussilat", "count": 18}, {"name": "Al-Asr", "count": 17}, {"name": "Al-Baqara", "count": 17}]}};
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const muted=dark?'#a9a89f':'#5f5e5a', grid=dark?'rgba(255,255,255,.08)':'rgba(0,0,0,.07)';
+Chart.defaults.color=muted; Chart.defaults.font.family="inherit"; Chart.defaults.font.size=12;
+const BLUE='#378ADD',CORAL='#D85A30',TEAL='#1D9E75',PURPLE='#7F77DD';
+const THC={3:'#7F77DD',2:'#378ADD',5:'#1D9E75',8:'#BA7517',4:'#D4537E',15:'#D85A30',7:'#639922',17:'#E24B4A'};
+const TH8=[3,2,5,8,4,15,7,17], TH8C=['#7F77DD','#378ADD','#1D9E75','#BA7517','#D4537E','#D85A30','#639922','#E24B4A'];
+const TNAME={2:'Prophethood',3:'Resurrection',4:'Unseen',5:'Narratives',7:'Worship',8:'Faith',15:'Disbelief',17:'Signs'};
+const yrs=DATA.meta.years; const $=id=>document.getElementById(id);
+const built={}; let charts={};
+
+function buildOverview(){
+  new Chart($('cOverview'),{type:'bar',data:{labels:yrs,datasets:[{data:yrs.map(y=>DATA.meta.perYear[y]),backgroundColor:PURPLE,borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:muted,maxRotation:45,autoSkip:false,font:{size:10}}},y:{grid:{color:grid},ticks:{color:muted}}}}});
+}
+function buildImams(){
+  const im=DATA.imams;
+  new Chart($('cImamBar'),{type:'bar',data:{labels:im.map(x=>x.name),datasets:[
+    {label:'Makkah',data:im.map(x=>x.makkah),backgroundColor:TEAL,borderRadius:2},
+    {label:'Madinah',data:im.map(x=>x.madinah),backgroundColor:PURPLE,borderRadius:2}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,grid:{color:grid},ticks:{color:muted}},y:{stacked:true,grid:{display:false},ticks:{color:muted}}}}});
+  const sel=$('imamSel'); im.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.name;sel.appendChild(o);});
+  charts.line=new Chart($('cImamLine'),{type:'line',data:{labels:yrs,datasets:[{data:im[0].byYear,borderColor:PURPLE,backgroundColor:'rgba(127,119,221,.14)',fill:true,tension:.3,pointRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:muted,font:{size:10}}},y:{grid:{color:grid},ticks:{color:muted},beginAtZero:true}}}});
+  sel.onchange=()=>{charts.line.data.datasets[0].data=im[sel.value].byYear;charts.line.update();};
+}
+function buildSurahs(){
+  const o=DATA.surahs.overall;
+  new Chart($('cSurahAll'),{type:'bar',data:{labels:o.map(s=>s.name),datasets:[{data:o.map(s=>s.count),backgroundColor:o.map(s=>s.type==='Makki'?BLUE:CORAL),borderRadius:2}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:grid},ticks:{color:muted}},y:{grid:{display:false},ticks:{color:muted}}}}});
+  const names=Object.keys(DATA.surahs.byImam), sel=$('surahImamSel');
+  names.forEach(n=>{const op=document.createElement('option');op.value=n;op.textContent=n;sel.appendChild(op);});
+  charts.si=new Chart($('cSurahImam'),{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:PURPLE,borderRadius:2}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:grid},ticks:{color:muted}},y:{grid:{display:false},ticks:{color:muted}}}}});
+  const upd=()=>{const d=DATA.surahs.byImam[sel.value];charts.si.data.labels=d.map(s=>s.name);charts.si.data.datasets[0].data=d.map(s=>s.count);charts.si.update();};
+  sel.onchange=upd; upd();
+}
+function buildMakki(){
+  const r=DATA.makki.recited, tot=r.Makki+r.Madani, mk=Math.round(100*r.Makki/tot);
+  new Chart($('cMakkiDonut'),{type:'doughnut',data:{labels:['Makki','Madani'],datasets:[{data:[r.Makki,r.Madani],backgroundColor:[BLUE,CORAL],borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{display:false}}}});
+  const at=DATA.makki.availAyat, atot=at.Makki+at.Madani;
+  $('makkiStats').innerHTML='<div style="font-size:26px;font-weight:600">'+mk+'% Makki <span style="color:'+muted+';font-size:15px;font-weight:400">/ '+(100-mk)+'% Madani</span></div>'+
+    '<div style="color:'+muted+';margin-top:10px">Available in the Qur\'an: <b>'+Math.round(100*at.Makki/atot)+'%</b> Makki by length</div>'+
+    '<div style="color:'+muted+';margin-top:4px">Madani is <b style="color:'+CORAL+'">over-recited</b> ~1.04× vs its share</div>';
+  const P=DATA.makki.byPrayer, ord=['Fajr','Maghrib','Isha'];
+  new Chart($('cMakkiPrayer'),{type:'bar',data:{labels:ord,datasets:[
+    {label:'Makki',data:ord.map(p=>Math.round(100*P[p].Makki/(P[p].Makki+P[p].Madani))),backgroundColor:BLUE,borderRadius:2},
+    {label:'Madani',data:ord.map(p=>Math.round(100*P[p].Madani/(P[p].Makki+P[p].Madani))),backgroundColor:CORAL,borderRadius:2}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,max:100,grid:{color:grid},ticks:{color:muted,callback:v=>v+'%'}},y:{stacked:true,grid:{display:false},ticks:{color:muted}}}}});
+}
+let themeMetric='ayahWt';
+function drawThemeBar(){
+  const m=[...DATA.themes.mostMentioned].sort((a,b)=>b[themeMetric]-a[themeMetric]);
+  if(charts.tb)charts.tb.destroy();
+  charts.tb=new Chart($('cThemeBar'),{type:'bar',data:{labels:m.map(t=>t.name),datasets:[{data:m.map(t=>t[themeMetric]),backgroundColor:m.map(t=>THC[t.id]||'#888780'),borderRadius:2}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+'%'}}},scales:{x:{grid:{color:grid},ticks:{color:muted,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{color:muted,font:{size:11}}}}}});
+}
+function buildThemes(){
+  drawThemeBar();
+  $('stackLgnd').innerHTML=TH8.map((id,i)=>'<span><span class="sw" style="background:'+TH8C[i]+'"></span>'+TNAME[id]+'</span>').join('')+'<span><span class="sw" style="background:#888780"></span>Other</span>';
+  const ds=TH8.map((id,i)=>({label:TNAME[id],backgroundColor:TH8C[i],data:yrs.map(y=>{const yy=DATA.themes.byYear[y];const tot=Object.values(yy).reduce((a,b)=>a+b,0);return Math.round(1000*(yy[id]||0)/tot)/10;})}));
+  ds.push({label:'Other',backgroundColor:'#888780',data:yrs.map(y=>{const yy=DATA.themes.byYear[y];const tot=Object.values(yy).reduce((a,b)=>a+b,0);const shown=TH8.reduce((a,id)=>a+(yy[id]||0),0);return Math.round(1000*(tot-shown)/tot)/10;})});
+  new Chart($('cThemeStack'),{type:'bar',data:{labels:yrs,datasets:ds},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.raw+'%'}}},scales:{x:{stacked:true,grid:{display:false},ticks:{color:muted,maxRotation:45,autoSkip:false,font:{size:9}}},y:{stacked:true,max:100,grid:{color:grid},ticks:{color:muted,callback:v=>v+'%'}}}}});
+}
+function buildSpecial(){
+  const blocks=[['Eid prayer',DATA.special.eid],['Eclipse (kusūf)',DATA.special.eclipse],['Jumuʿah',DATA.special.jumuah]];
+  $('specialWrap').innerHTML=blocks.map(b=>{const t=b[0],arr=b[1],mx=Math.max.apply(null,arr.map(a=>a.count));
+    return '<div style="background:var(--surface2);border-radius:10px;padding:14px 16px"><div style="font-size:14px;font-weight:600;margin-bottom:12px">'+t+'</div>'+
+      arr.map(a=>'<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:12px;color:'+muted+'"><span>'+a.name+'</span><span>'+a.count+'</span></div><span class="hbar" style="width:'+Math.round(100*a.count/mx)+'%;background:'+TEAL+'"></span></div>').join('')+'</div>';}).join('');
+}
+const builders={overview:buildOverview,imams:buildImams,surahs:buildSurahs,makki:buildMakki,themes:buildThemes,special:buildSpecial};
+function activate(t){
+  document.querySelectorAll('.tabbtn[data-t]').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+t));
+  if(!built[t]){built[t]=1;builders[t]();}
+}
+document.querySelectorAll('.tabbtn[data-t]').forEach(b=>b.onclick=()=>activate(b.dataset.t));
+$('mWt').onclick=()=>{themeMetric='ayahWt';$('mWt').classList.add('active');$('mPr').classList.remove('active');drawThemeBar();};
+$('mPr').onclick=()=>{themeMetric='primary';$('mPr').classList.add('active');$('mWt').classList.remove('active');drawThemeBar();};
+buildOverview(); built.overview=1;
+</script>
+</body>
+</html>

@@ -1,0 +1,686 @@
+{
+  "1": {
+    "number": 1,
+    "name": "Al-Faatiha",
+    "type": "Makki",
+    "ayat": 7
+  },
+  "2": {
+    "number": 2,
+    "name": "Al-Baqara",
+    "type": "Madani",
+    "ayat": 286
+  },
+  "3": {
+    "number": 3,
+    "name": "Aal-i-Imraan",
+    "type": "Madani",
+    "ayat": 200
+  },
+  "4": {
+    "number": 4,
+    "name": "An-Nisaa",
+    "type": "Madani",
+    "ayat": 176
+  },
+  "5": {
+    "number": 5,
+    "name": "Al-Maaida",
+    "type": "Madani",
+    "ayat": 120
+  },
+  "6": {
+    "number": 6,
+    "name": "Al-An'aam",
+    "type": "Makki",
+    "ayat": 165
+  },
+  "7": {
+    "number": 7,
+    "name": "Al-A'raaf",
+    "type": "Makki",
+    "ayat": 206
+  },
+  "8": {
+    "number": 8,
+    "name": "Al-Anfaal",
+    "type": "Madani",
+    "ayat": 75
+  },
+  "9": {
+    "number": 9,
+    "name": "At-Tawba",
+    "type": "Madani",
+    "ayat": 129
+  },
+  "10": {
+    "number": 10,
+    "name": "Yunus",
+    "type": "Makki",
+    "ayat": 109
+  },
+  "11": {
+    "number": 11,
+    "name": "Hud",
+    "type": "Makki",
+    "ayat": 123
+  },
+  "12": {
+    "number": 12,
+    "name": "Yusuf",
+    "type": "Makki",
+    "ayat": 111
+  },
+  "13": {
+    "number": 13,
+    "name": "Ar-Ra'd",
+    "type": "Madani",
+    "ayat": 43
+  },
+  "14": {
+    "number": 14,
+    "name": "Ibrahim",
+    "type": "Makki",
+    "ayat": 52
+  },
+  "15": {
+    "number": 15,
+    "name": "Al-Hijr",
+    "type": "Makki",
+    "ayat": 99
+  },
+  "16": {
+    "number": 16,
+    "name": "An-Nahl",
+    "type": "Makki",
+    "ayat": 128
+  },
+  "17": {
+    "number": 17,
+    "name": "Al-Israa",
+    "type": "Makki",
+    "ayat": 111
+  },
+  "18": {
+    "number": 18,
+    "name": "Al-Kahf",
+    "type": "Makki",
+    "ayat": 110
+  },
+  "19": {
+    "number": 19,
+    "name": "Maryam",
+    "type": "Makki",
+    "ayat": 98
+  },
+  "20": {
+    "number": 20,
+    "name": "Taa-Haa",
+    "type": "Makki",
+    "ayat": 135
+  },
+  "21": {
+    "number": 21,
+    "name": "Al-Anbiyaa",
+    "type": "Makki",
+    "ayat": 112
+  },
+  "22": {
+    "number": 22,
+    "name": "Al-Hajj",
+    "type": "Madani",
+    "ayat": 78
+  },
+  "23": {
+    "number": 23,
+    "name": "Al-Muminoon",
+    "type": "Makki",
+    "ayat": 118
+  },
+  "24": {
+    "number": 24,
+    "name": "An-Noor",
+    "type": "Madani",
+    "ayat": 64
+  },
+  "25": {
+    "number": 25,
+    "name": "Al-Furqaan",
+    "type": "Makki",
+    "ayat": 77
+  },
+  "26": {
+    "number": 26,
+    "name": "Ash-Shu'araa",
+    "type": "Makki",
+    "ayat": 227
+  },
+  "27": {
+    "number": 27,
+    "name": "An-Naml",
+    "type": "Makki",
+    "ayat": 93
+  },
+  "28": {
+    "number": 28,
+    "name": "Al-Qasas",
+    "type": "Makki",
+    "ayat": 88
+  },
+  "29": {
+    "number": 29,
+    "name": "Al-Ankaboot",
+    "type": "Makki",
+    "ayat": 69
+  },
+  "30": {
+    "number": 30,
+    "name": "Ar-Room",
+    "type": "Makki",
+    "ayat": 60
+  },
+  "31": {
+    "number": 31,
+    "name": "Luqman",
+    "type": "Makki",
+    "ayat": 34
+  },
+  "32": {
+    "number": 32,
+    "name": "As-Sajda",
+    "type": "Makki",
+    "ayat": 30
+  },
+  "33": {
+    "number": 33,
+    "name": "Al-Ahzaab",
+    "type": "Madani",
+    "ayat": 73
+  },
+  "34": {
+    "number": 34,
+    "name": "Saba",
+    "type": "Makki",
+    "ayat": 54
+  },
+  "35": {
+    "number": 35,
+    "name": "Faatir",
+    "type": "Makki",
+    "ayat": 45
+  },
+  "36": {
+    "number": 36,
+    "name": "Yaseen",
+    "type": "Makki",
+    "ayat": 83
+  },
+  "37": {
+    "number": 37,
+    "name": "As-Saaffaat",
+    "type": "Makki",
+    "ayat": 182
+  },
+  "38": {
+    "number": 38,
+    "name": "Saad",
+    "type": "Makki",
+    "ayat": 88
+  },
+  "39": {
+    "number": 39,
+    "name": "Az-Zumar",
+    "type": "Makki",
+    "ayat": 75
+  },
+  "40": {
+    "number": 40,
+    "name": "Ghafir",
+    "type": "Makki",
+    "ayat": 85
+  },
+  "41": {
+    "number": 41,
+    "name": "Fussilat",
+    "type": "Makki",
+    "ayat": 54
+  },
+  "42": {
+    "number": 42,
+    "name": "Ash-Shura",
+    "type": "Makki",
+    "ayat": 53
+  },
+  "43": {
+    "number": 43,
+    "name": "Az-Zukhruf",
+    "type": "Makki",
+    "ayat": 89
+  },
+  "44": {
+    "number": 44,
+    "name": "Ad-Dukhaan",
+    "type": "Makki",
+    "ayat": 59
+  },
+  "45": {
+    "number": 45,
+    "name": "Al-Jaathiya",
+    "type": "Makki",
+    "ayat": 37
+  },
+  "46": {
+    "number": 46,
+    "name": "Al-Ahqaf",
+    "type": "Makki",
+    "ayat": 35
+  },
+  "47": {
+    "number": 47,
+    "name": "Muhammad",
+    "type": "Madani",
+    "ayat": 38
+  },
+  "48": {
+    "number": 48,
+    "name": "Al-Fath",
+    "type": "Madani",
+    "ayat": 29
+  },
+  "49": {
+    "number": 49,
+    "name": "Al-Hujuraat",
+    "type": "Madani",
+    "ayat": 18
+  },
+  "50": {
+    "number": 50,
+    "name": "Qaaf",
+    "type": "Makki",
+    "ayat": 45
+  },
+  "51": {
+    "number": 51,
+    "name": "Adh-Dhaariyat",
+    "type": "Makki",
+    "ayat": 60
+  },
+  "52": {
+    "number": 52,
+    "name": "At-Tur",
+    "type": "Makki",
+    "ayat": 49
+  },
+  "53": {
+    "number": 53,
+    "name": "An-Najm",
+    "type": "Makki",
+    "ayat": 62
+  },
+  "54": {
+    "number": 54,
+    "name": "Al-Qamar",
+    "type": "Makki",
+    "ayat": 55
+  },
+  "55": {
+    "number": 55,
+    "name": "Ar-Rahmaan",
+    "type": "Madani",
+    "ayat": 78
+  },
+  "56": {
+    "number": 56,
+    "name": "Al-Waaqia",
+    "type": "Makki",
+    "ayat": 96
+  },
+  "57": {
+    "number": 57,
+    "name": "Al-Hadid",
+    "type": "Madani",
+    "ayat": 29
+  },
+  "58": {
+    "number": 58,
+    "name": "Al-Mujaadila",
+    "type": "Madani",
+    "ayat": 22
+  },
+  "59": {
+    "number": 59,
+    "name": "Al-Hashr",
+    "type": "Madani",
+    "ayat": 24
+  },
+  "60": {
+    "number": 60,
+    "name": "Al-Mumtahana",
+    "type": "Madani",
+    "ayat": 13
+  },
+  "61": {
+    "number": 61,
+    "name": "As-Saff",
+    "type": "Madani",
+    "ayat": 14
+  },
+  "62": {
+    "number": 62,
+    "name": "Al-Jumu'a",
+    "type": "Madani",
+    "ayat": 11
+  },
+  "63": {
+    "number": 63,
+    "name": "Al-Munaafiqoon",
+    "type": "Madani",
+    "ayat": 11
+  },
+  "64": {
+    "number": 64,
+    "name": "At-Taghaabun",
+    "type": "Madani",
+    "ayat": 18
+  },
+  "65": {
+    "number": 65,
+    "name": "At-Talaaq",
+    "type": "Madani",
+    "ayat": 12
+  },
+  "66": {
+    "number": 66,
+    "name": "At-Tahrim",
+    "type": "Madani",
+    "ayat": 12
+  },
+  "67": {
+    "number": 67,
+    "name": "Al-Mulk",
+    "type": "Makki",
+    "ayat": 30
+  },
+  "68": {
+    "number": 68,
+    "name": "Al-Qalam",
+    "type": "Makki",
+    "ayat": 52
+  },
+  "69": {
+    "number": 69,
+    "name": "Al-Haaqqa",
+    "type": "Makki",
+    "ayat": 52
+  },
+  "70": {
+    "number": 70,
+    "name": "Al-Ma'aarij",
+    "type": "Makki",
+    "ayat": 44
+  },
+  "71": {
+    "number": 71,
+    "name": "Nooh",
+    "type": "Makki",
+    "ayat": 28
+  },
+  "72": {
+    "number": 72,
+    "name": "Al-Jinn",
+    "type": "Makki",
+    "ayat": 28
+  },
+  "73": {
+    "number": 73,
+    "name": "Al-Muzzammil",
+    "type": "Makki",
+    "ayat": 20
+  },
+  "74": {
+    "number": 74,
+    "name": "Al-Muddaththir",
+    "type": "Makki",
+    "ayat": 56
+  },
+  "75": {
+    "number": 75,
+    "name": "Al-Qiyaama",
+    "type": "Makki",
+    "ayat": 40
+  },
+  "76": {
+    "number": 76,
+    "name": "Al-Insaan",
+    "type": "Madani",
+    "ayat": 31
+  },
+  "77": {
+    "number": 77,
+    "name": "Al-Mursalaat",
+    "type": "Makki",
+    "ayat": 50
+  },
+  "78": {
+    "number": 78,
+    "name": "An-Naba",
+    "type": "Makki",
+    "ayat": 40
+  },
+  "79": {
+    "number": 79,
+    "name": "An-Naazi'aat",
+    "type": "Makki",
+    "ayat": 46
+  },
+  "80": {
+    "number": 80,
+    "name": "Abasa",
+    "type": "Makki",
+    "ayat": 42
+  },
+  "81": {
+    "number": 81,
+    "name": "At-Takwir",
+    "type": "Makki",
+    "ayat": 29
+  },
+  "82": {
+    "number": 82,
+    "name": "Al-Infitaar",
+    "type": "Makki",
+    "ayat": 19
+  },
+  "83": {
+    "number": 83,
+    "name": "Al-Mutaffifin",
+    "type": "Makki",
+    "ayat": 36
+  },
+  "84": {
+    "number": 84,
+    "name": "Al-Inshiqaaq",
+    "type": "Makki",
+    "ayat": 25
+  },
+  "85": {
+    "number": 85,
+    "name": "Al-Burooj",
+    "type": "Makki",
+    "ayat": 22
+  },
+  "86": {
+    "number": 86,
+    "name": "At-Taariq",
+    "type": "Makki",
+    "ayat": 17
+  },
+  "87": {
+    "number": 87,
+    "name": "Al-A'laa",
+    "type": "Makki",
+    "ayat": 19
+  },
+  "88": {
+    "number": 88,
+    "name": "Al-Ghaashiya",
+    "type": "Makki",
+    "ayat": 26
+  },
+  "89": {
+    "number": 89,
+    "name": "Al-Fajr",
+    "type": "Makki",
+    "ayat": 30
+  },
+  "90": {
+    "number": 90,
+    "name": "Al-Balad",
+    "type": "Makki",
+    "ayat": 20
+  },
+  "91": {
+    "number": 91,
+    "name": "Ash-Shams",
+    "type": "Makki",
+    "ayat": 15
+  },
+  "92": {
+    "number": 92,
+    "name": "Al-Lail",
+    "type": "Makki",
+    "ayat": 21
+  },
+  "93": {
+    "number": 93,
+    "name": "Ad-Dhuhaa",
+    "type": "Makki",
+    "ayat": 11
+  },
+  "94": {
+    "number": 94,
+    "name": "Ash-Sharh",
+    "type": "Makki",
+    "ayat": 8
+  },
+  "95": {
+    "number": 95,
+    "name": "At-Tin",
+    "type": "Makki",
+    "ayat": 8
+  },
+  "96": {
+    "number": 96,
+    "name": "Al-Alaq",
+    "type": "Makki",
+    "ayat": 19
+  },
+  "97": {
+    "number": 97,
+    "name": "Al-Qadr",
+    "type": "Makki",
+    "ayat": 5
+  },
+  "98": {
+    "number": 98,
+    "name": "Al-Bayyina",
+    "type": "Madani",
+    "ayat": 8
+  },
+  "99": {
+    "number": 99,
+    "name": "Az-Zalzala",
+    "type": "Madani",
+    "ayat": 8
+  },
+  "100": {
+    "number": 100,
+    "name": "Al-Aadiyaat",
+    "type": "Makki",
+    "ayat": 11
+  },
+  "101": {
+    "number": 101,
+    "name": "Al-Qaari'a",
+    "type": "Makki",
+    "ayat": 11
+  },
+  "102": {
+    "number": 102,
+    "name": "At-Takaathur",
+    "type": "Makki",
+    "ayat": 8
+  },
+  "103": {
+    "number": 103,
+    "name": "Al-Asr",
+    "type": "Makki",
+    "ayat": 3
+  },
+  "104": {
+    "number": 104,
+    "name": "Al-Humaza",
+    "type": "Makki",
+    "ayat": 9
+  },
+  "105": {
+    "number": 105,
+    "name": "Al-Fil",
+    "type": "Makki",
+    "ayat": 5
+  },
+  "106": {
+    "number": 106,
+    "name": "Quraish",
+    "type": "Makki",
+    "ayat": 4
+  },
+  "107": {
+    "number": 107,
+    "name": "Al-Maa'un",
+    "type": "Makki",
+    "ayat": 7
+  },
+  "108": {
+    "number": 108,
+    "name": "Al-Kawthar",
+    "type": "Makki",
+    "ayat": 3
+  },
+  "109": {
+    "number": 109,
+    "name": "Al-Kaafiroon",
+    "type": "Makki",
+    "ayat": 6
+  },
+  "110": {
+    "number": 110,
+    "name": "An-Nasr",
+    "type": "Madani",
+    "ayat": 3
+  },
+  "111": {
+    "number": 111,
+    "name": "Al-Masad",
+    "type": "Makki",
+    "ayat": 5
+  },
+  "112": {
+    "number": 112,
+    "name": "Al-Ikhlaas",
+    "type": "Makki",
+    "ayat": 4
+  },
+  "113": {
+    "number": 113,
+    "name": "Al-Falaq",
+    "type": "Makki",
+    "ayat": 5
+  },
+  "114": {
+    "number": 114,
+    "name": "An-Naas",
+    "type": "Makki",
+    "ayat": 6
+  }
+}

@@ -1,0 +1,17 @@
+# Data artifacts — not redistributed (QUL / haramain.info licensing; large/binary)
+*.db
+*.db.zip
+events_full.csv
+pilot_events.csv
+pilot_unresolved.csv
+unresolved_full.csv
+imam_roster.csv
+theme_descriptions_classified.csv
+validation_sample.csv
+ayah_theme_map.json
+ayah_themes_index.json
+
+# Scratch
+qul_*.html
+__pycache__/
+.claude/

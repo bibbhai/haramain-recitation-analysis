@@ -1,0 +1,15 @@
+{
+  "drop": [
+    "Dua Al Qunoot",
+    "Dua Al Qunoot -",
+    "Fix",
+    "New Posts",
+    "New Posts -",
+    "Ramadhan",
+    "bud"
+  ],
+  "merge": {
+    "Ahmad Hameed -": "Hameed",
+    "Ahmad Hameed": "Hameed"
+  }
+}
